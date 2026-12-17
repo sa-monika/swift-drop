@@ -60,18 +60,32 @@ const Brands = () => {
           </SwiperSlide>
         ))}
       </Swiper>
-      <div className="flex-col flex gap-5 p-12">
-        {serves.map((s) => (
-          <div className="p-8  shadow-xl rounded-lg bg-gray-100 flex items-center">
-            <div>
-              <img src={s.image} className="w-20 h-20 object-cover" />
+
+      <div className="flex flex-col gap-4 sm:gap-5 p-4 sm:p-6 md:p-8 lg:p-12">
+        {serves.map((s, index) => (
+          <div
+            key={index}
+            className="p-4 sm:p-6 md:p-8 shadow-xl rounded-lg bg-gray-100 flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-0"
+          >
+            {/* Service Image */}
+            <div className="shrink-0">
+              <img
+                src={s.image}
+                alt={s.name}
+                className="w-16 h-16 sm:w-20 sm:h-20 object-cover"
+              />
             </div>
-            <div className="border border-secondary border-dashed ml-10 h-20"></div>
-            <div className="p-10">
-              <h1 className="font-bold my-2 text-[18px] text-secondary">
+
+            {/* Divider */}
+            <div className="border-t sm:border-t-0 sm:border-l border-secondary border-dashed w-full sm:w-auto sm:h-20 sm:ml-6"></div>
+
+            {/* Service Details */}
+            <div className="sm:pl-6 md:pl-8 text-center sm:text-left">
+              <h1 className="font-bold my-2 text-base sm:text-lg text-secondary">
                 {s.name}
               </h1>
-              <p className="text-sm text-gray-500 ">{s.des}</p>
+
+              <p className="text-xs sm:text-sm text-gray-500">{s.des}</p>
             </div>
           </div>
         ))}

@@ -11,7 +11,7 @@ const AssignRiders = () => {
   const riderModalRef = useRef();
   const [selectedParcel, setSelectedParcel] = useState(null);
 
-  const { data: parcels = [] } = useQuery({
+  const { data: parcels = [], refetch: parcelsRefetch } = useQuery({
     queryKey: ["parcels", "pending-pickup"],
     queryFn: async () => {
       const res = await axiosSecure.get(
@@ -21,7 +21,7 @@ const AssignRiders = () => {
     },
   });
 
-  const { data: riders = [], refetch } = useQuery({
+  const { data: riders = [], refetch: riderRefetch } = useQuery({
     queryKey: ["riders", selectedParcel?.senderDistrict, "available"],
     enabled: !!selectedParcel,
     queryFn: async () => {
@@ -50,7 +50,8 @@ const AssignRiders = () => {
       .patch(`/parcels/${selectedParcel._id}`, riderAssignInfo)
       .then((res) => {
         if (res.data.modifiedCount) {
-          refetch();
+          parcelsRefetch();
+          riderRefetch();
           riderModalRef.current.close();
           Swal.fire({
             position: "center",

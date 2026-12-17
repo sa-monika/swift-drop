@@ -9,7 +9,6 @@ SwiftDrop is a real-world, personal parcel delivery management platform designed
 
 The platform provides separate functionalities for Users, Riders, and Admins, allowing each role to manage tasks according to their responsibilities.
 
----
 
 ## 🚀 Key Features
 

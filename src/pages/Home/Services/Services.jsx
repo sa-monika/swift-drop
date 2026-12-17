@@ -53,14 +53,12 @@ const Services = () => {
       </div>
       <div className="p-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 ">
         {items.map((item) => (
-          <div className="rounded-lg shadow-md bg-gray-100 p-5 hover:bg-primary">
+          <div className="rounded-lg shadow-md bg-gray-100 p-5 ">
             <div className="flex justify-center ">{item.icon}</div>
-            <h2 className="font-bold my-2 text-[18px] text-secondary text-center hover:text-white">
+            <h2 className="font-bold my-2 text-[18px] text-secondary text-center ">
               {item.iName}
             </h2>
-            <p className="text-sm text-gray-500 hover:text-white">
-              {item.iPara}
-            </p>
+            <p className="text-sm text-gray-500 ">{item.iPara}</p>
           </div>
         ))}
       </div>

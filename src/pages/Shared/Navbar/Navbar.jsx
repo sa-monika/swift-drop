@@ -14,33 +14,53 @@ const Navbar = () => {
       });
   };
 
+  const navLinkClass = ({ isActive }) =>
+    `font-medium rounded-lg transition-all duration-300
+   hover:text-primary hover:bg-primary/10
+   ${isActive ? "text-primary bg-primary/10 font-bold" : ""}`;
+
   const links = (
     <>
       <li>
-        <NavLink to="/services">Services</NavLink>
+        <NavLink to="/services" className={navLinkClass}>
+          Services
+        </NavLink>
       </li>
       <li>
-        <NavLink to="/send-parcel">Send a Parcel</NavLink>
+        <NavLink to="/send-parcel" className={navLinkClass}>
+          Send a Parcel
+        </NavLink>
       </li>
       <li>
-        <NavLink to="/rider"> Be a Rider</NavLink>
+        <NavLink to="/rider" className={navLinkClass}>
+          {" "}
+          Be a Rider
+        </NavLink>
       </li>
       <li>
-        <NavLink to="/coverage">Coverage Areas</NavLink>
+        <NavLink to="/coverage" className={navLinkClass}>
+          Coverage Areas
+        </NavLink>
       </li>
 
       {user && (
         <>
           <li>
-            <NavLink to="/dashboard/my-parcels">My Parcels</NavLink>
+            <NavLink to="/dashboard/my-parcels" className={navLinkClass}>
+              My Parcels
+            </NavLink>
           </li>
           <li>
-            <NavLink to="/dashboard">Dashboard</NavLink>
+            <NavLink to="/dashboard" className={navLinkClass}>
+              Dashboard
+            </NavLink>
           </li>
         </>
       )}
       <li>
-        <NavLink to="/about-us">About Us</NavLink>
+        <NavLink to="/about-us" className={navLinkClass}>
+          About Us
+        </NavLink>
       </li>
     </>
   );
@@ -79,7 +99,7 @@ const Navbar = () => {
           </span>
         </div>
         <div className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal px-1">{links}</ul>
+          <ul className="menu menu-horizontal px-1 gap-2">{links}</ul>
         </div>
         {user ? (
           <div className="navbar-end ">
@@ -100,9 +120,6 @@ const Navbar = () => {
             </Link>
           </div>
         )}
-        {/* <Link to="/rider" className="btn btn-primary">
-          Be a Rider
-        </Link> */}
       </div>
     </div>
   );

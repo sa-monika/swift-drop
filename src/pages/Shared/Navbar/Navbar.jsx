@@ -70,7 +70,11 @@ const Navbar = () => {
       <div className="navbar shadow-sm ">
         <div className="navbar-start">
           <div className="dropdown">
-            <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+            <div
+              tabIndex={0}
+              role="button"
+              className="cursor-pointer lg:hidden ml-4"
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="h-5 w-5"
@@ -94,7 +98,7 @@ const Navbar = () => {
               {links}
             </ul>
           </div>
-          <span className="btn btn-ghost text-xl">
+          <span className=" lg:ml-4">
             <Logo></Logo>
           </span>
         </div>
